@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "saa-framework"
+version = "0.1.0"
+description = "Strategic asset allocation forecasting framework"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [
+    {name = "L1M1nj1ng"}
+]
+dependencies = [
+    "numpy>=2.1",
+    "pandas>=2.2",
+    "openpyxl>=3.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+]
+
+[project.scripts]
+saa = "src.saa.run_saa:main"
+
+[project.urls]
+Repository = "https://github.com/L1M1nj1ng/SAA"
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
+namespaces = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = [
+    "-v",
+    "--strict-markers",
+    "--tb=short",
+]

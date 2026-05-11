@@ -1,0 +1,21 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+build/
+dist/
+
+# Do not commit generated model outputs by default.
+output/**
+
+# Keep only small TAA reference workbooks explicitly used by validation tests.
+!output/
+!output/fixed_income/
+!output/fixed_income/China_bond/
+!output/fixed_income/China_bond/TAA债券预测结果_回归系数_2026.xlsx
+!output/fixed_income/China_bond/TAA债券预测结果_所有情景_2026.xlsx
